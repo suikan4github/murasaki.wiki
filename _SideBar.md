@@ -2,3 +2,4 @@
   - [[home]]
 - Project Management
   - [[Templates of Issues]]
+  - [[Links]]
