@@ -1,5 +1,4 @@
 - Top Category
   - [[home]]
-- Project Management
-  - [[Templates of Issues]]
+  - [[Related Resouces]]
   - [[Links]]
