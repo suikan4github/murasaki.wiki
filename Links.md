@@ -3,6 +3,8 @@
 - [Semantic Versioning 2.0.0](https://semver.org/)
 - [Google Style Guides](https://github.com/google/styleguide/)
 # ST
+- [CubeIDE](https://www.st.com/ja/development-tools/stm32cubeide.html)
+- [HAL](https://www.st.com/ja/embedded-software/stm32cube-mcu-mpu-packages.html)
 - [Nucleo boards](https://www.st.com/ja/evaluation-tools/stm32-nucleo-boards.html)
 - [Nucleo G431RB](https://www.st.com/content/st_com/ja/products/evaluation-tools/product-evaluation-tools/mcu-mpu-eval-tools/stm32-mcu-mpu-eval-tools/stm32-nucleo-boards/nucleo-g431rb.html) : 64pin board. 
     - [User's Manual](https://www.st.com/resource/en/user_manual/dm00556337.pdf)
