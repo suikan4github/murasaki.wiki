@@ -1,1 +1,2 @@
 - [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+- [Semantic Versioning 2.0.0](https://semver.org/)
