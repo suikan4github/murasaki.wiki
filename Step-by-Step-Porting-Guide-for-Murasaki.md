@@ -89,3 +89,59 @@
 * Click the project.
 * Ctrl-B to build
 ![Test build](images/2019-11-06_07-23.png)
+
+## Clone and install Murasaki
+
+### copy the murasaki repository address
+* open murasaki project in the github
+* Click Clone or download
+* Copy the URL
+```
+https://github.com/suikan4github/murasaki
+```
+![Address to copy](images/2019-11-06_07-25.png)
+
+### Clone the murasaki repository
+* Open the shell window
+* Go to the project directory
+* Run following command :
+```
+git clone url-of-the-repository
+```
+![Clone the repository](images/2019-11-06_07-30.png)
+
+### Install murasaki to the project
+* Run the following command
+```
+cd murasaki
+./install
+```
+### Refresh the project
+* Go back to the CubeIDE
+* Click the project
+* Type F5 to refresh.
+* The murasaki directory appears. 
+
+![Refreshing project](image/2019-11-06_07-34.png)
+
+### Add an include path
+* Open the Project Properties
+* C/C++ General -> Paths and Symbols -> Includes -> GNU C++
+* Click Add button
+* Add murasaki/Inc
+
+![Include path](image/2019-11-06_07-35.png)
+
+### Add a source path
+* In the Paths and Symbols.
+* Click Source Location tab.
+* Click Add Folder... button.
+* Choose murasaki/Src.
+* Click OK
+![Source path](image/2019-11-06_07-36.png)
+
+### Let's build
+* Close Project Properties.
+* Type F5 to build.
+* Build without problem (Except Nucleo 64)
+![Building](image/2019-11-06_07-37.png)
