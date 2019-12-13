@@ -122,7 +122,7 @@ cd murasaki
 * Type F5 to refresh.
 * The murasaki directory appears. 
 
-![Refreshing project](image/2019-11-06_07-34.png)
+![Refreshing project](images/2019-11-06_07-34.png)
 
 ### Add an include path
 * Open the Project Properties
@@ -138,10 +138,62 @@ cd murasaki
 * Click Add Folder... button.
 * Choose murasaki/Src.
 * Click OK
-![Source path](image/2019-11-06_07-36.png)
+![Source path](images/2019-11-06_07-36.png)
 
 ### Let's build
 * Close Project Properties.
 * Type F5 to build.
 * Build without problem (Except Nucleo 64)
-![Building](image/2019-11-06_07-37.png)
+![Building](images/2019-11-06_07-37.png)
+
+## Nucleo 64 Specific work
+
+### Comparison 
+
+Nucleo 144
+* UART3 for USB serial.
+* LD2 for status. 
+Nucleo 64
+* UART2 for USB serial
+* LD2/3/4 for status.
+
+### Fix the UART ( Nucleo 64 only)
+* Open Src/murasaki_platform.cpp.
+* Substitute all UART3 with UART2.
+
+![Fixing UART](images/2019-11-06_08-04.png)
+
+### Fix the LD ( Nucleo 64 only)
+* In Src/murasaki_platform.cpp.
+* Substitute all LD2 with LD3 ( or LD4 ). 
+
+![Fix the LD file](images/2019-11-06_08-05.png)
+
+### Let's build again (Nucleo 64 only)
+* Save the file.
+* Choose the project.
+* Type F5 to build.
+* Build without problem (Except Nucleo 64)
+
+![Building](images/2019-11-06_07-37.png)
+
+## Test the program 
+### Invoke the debugger
+* Choose the project
+* Debug As STM32 MCU C/C++ Application
+![Invoking debugger](images/2019-11-06_07-45.png)
+
+### Confirm the Debug Configuration
+* Just confirmation,
+* Nothing to do.
+
+![Debug configuration](images/2019-11-06_07-45_1.png)
+
+### Run the debugger
+* Wait a second until the Debugger becomes ready.
+* Then, click Run button.
+* You must see the LD blinks
+    * LD2 : Nucleo 144
+    * LD3 : Nucleo 64
+
+![Run](images/2019-11-06_07-45_1.png)
