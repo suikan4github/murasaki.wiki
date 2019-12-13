@@ -30,3 +30,22 @@
 * The configurator automatically starts
 
 ![Selecting Language](images/2019-11-06_07-13.png)
+
+### Configure the FreeRTOS
+
+* Open the Middleware group
+* Click FreeRTOS
+* Choose CMSIS_V1 as interface.
+* Set the memory size
+    * The min Stack Size : 512
+    * The heap size : larger than 16kB
+
+![Configuring FreeRTOS](images/2019-11-06_07-16.png)
+
+### Configure the CPU cache (CORTEX-M7 only)
+* Open System Core.
+* Click Cortex-M7.
+* Open Cortex Interface Settings.
+* Enable all features. 
+
+![Configuring caches](images/2019-11-06_07-17.png)
