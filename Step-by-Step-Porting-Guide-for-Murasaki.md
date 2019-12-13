@@ -49,3 +49,43 @@
 * Enable all features. 
 
 ![Configuring caches](images/2019-11-06_07-17.png)
+
+### Configure the Timebase
+* Open System Core.
+* Click SYS.
+* Choose TIMxx as Timebase Source.
+    * You may want to use largest xx (ex: TIM14).
+    * SYSTICK is occupied by FreeRTOS. This time base for HAL should not be SYSTICK.
+
+![Configuring Timebase](images/2019-11-06_07-18.png)
+
+### Configure the UART DMA
+* Click UART3 ( UART2 for Nucleo 64)
+* Select DMA Settings
+* Add DMA and configure it as TX
+* Add DMA and configure it as RX
+
+![UART DMA](images/2019-11-06_07-20.png)
+
+### Configure the UART interrupt
+* Select NVIC Settings
+* Check UARTx Global interrupt
+
+![image/2019-11-06_07-20_1.png](UART interrupt)
+
+### Configure the Clock ( F722 only )
+* Nucleo F722 has bug on the clock configuration
+* Select Clock configuration
+* Change Input Frequency to 8Mhz
+* Change HCLK to 216MHz 
+
+![Configure the F722 clock](images/2019-11-06_07-21.png)
+
+### Generate the code
+* Click the gear icon to generate.
+![Generate the code](images/2019-11-06_07-22.png)
+
+### Build for sure
+* Click the project.
+* Ctrl-B to build
+![Test build](images/2019-11-06_07-23.png)
