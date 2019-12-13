@@ -17,5 +17,6 @@
 
 # Devices
 - [ADAU1361](https://www.analog.com/jp/products/adau1361.html) : 96kHz Fs audio codec. 
+- [UMB-ADAU1361-A](http://dsps.shop-pro.jp/?pid=82798273) : Break out board of the ADAU1361
 # Other
 - [Unzen Audio Framework (ja)](https://os.mbed.com/users/shorie/notebook/unzen_audio_framework/) : Contains Kiritsubo board as prototype of [Akashi-02](https://github.com/suikan4github/Akashi-02). 
