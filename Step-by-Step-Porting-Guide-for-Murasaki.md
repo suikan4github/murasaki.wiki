@@ -5,8 +5,8 @@ On this page, we explain how to install the Murasaki library to your Nucleo base
 ![Nucleo 144](images/nucleo-144.png)
 
 ## Contents
-1. [Prerequisite](#prerequesite)
-1. [Code Generation by STM32CubeIDE](#code-generation-by-stm32cubeide)
+1. [Prerequisite](#prerequisite)
+1. [Code Generation by STM32 CubeIDE](#code-generation-by-stm32-cubeide)
 1. [Clone and install Murasaki](#clone-and-install-murasaki)
 1. [Nucleo 64 Specific work](#nucleo-64-specific-work)
 1. [Test the program](#test-the-program)
