@@ -87,7 +87,7 @@ The UART class of the Murasaki library uses interrupt. Thus, enabling the interr
 ![image/2019-11-06_07-20_1.png](UART interrupt)
 
 ### Configure the Clock ( F722 only )
-* Nucleo F722 has a bug on the clock configuration
+The Firmware for Nucleo F722 has [a bug on the clock configuration](https://community.st.com/s/question/0D70X000007Pg5q/bug-report-cubemx-generated-stm32f722-code-gives-broken-character-on-uart-tx). We have to fix it before generating code. 
 * Select Clock configuration
 * Change Input Frequency to 8Mhz
 * Change HCLK to 216MHz 
