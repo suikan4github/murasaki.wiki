@@ -21,7 +21,7 @@ The followings are the test environment of the procedure on this page.
 We use STM32 Cube IDE to generate an application skeleton. The following are the procedure to generate. 
 
 ### Create a new project
-At first, create an project by CubeIDE. The Nucleo board name can be searched incrementally. 
+At first, create a project by CubeIDE. The Nucleo board name can be searched incrementally. 
 1. Menu -> File -> New -> STM32 Project
 1. Select a target board
 
@@ -63,7 +63,7 @@ The default time base of the STM32 Cube HAL is SYSTICK. But the SYSTICK timer is
 1. Open System Core.
 1. Click SYS.
 1. Choose TIMxx as Timebase Source.
-    1. You may want to use largest xx (ex: TIM14).
+    1. You may want to use the largest xx (ex: TIM14).
     1. SYSTICK is occupied by FreeRTOS. This time base for HAL should not be SYSTICK.
 
 ![Configuring Timebase](images/2019-11-06_07-18.png)
@@ -97,10 +97,10 @@ The Firmware for Nucleo F722 has [a bug on the clock configuration](https://comm
 ### Workaround for DMA initialization bug (CubeIDE v1.1.0~)
 The CubeIDE v1.1.0 has [bug on the DMA initialization order](https://community.st.com/s/question/0D50X0000Bmob3uSQA/dma-not-working-in-cubemx-generated-code-order-of-initialization). We have to apply a workaround to use the DMA in the Murasaki library. 
 
-1. Select "Project manager" tab. 
+1. Select the "Project manager" tab. 
 1. Select "Advanced Settings"
 1. Select "MX_DMA_Init".
-1. Then, click the button at right-bottom of scree to raise the order of MX_DMA_Init higher. Make it right after the SystemClock_Config.
+1. Then, click the button at the right-bottom of scree to raise the order of MX_DMA_Init higher. Make it right after the SystemClock_Config.
 
 ![Fix the DMA initialization bug](images/2019-12-27_18-31.png) 
 
@@ -109,7 +109,7 @@ The CubeIDE v1.1.0 has [bug on the DMA initialization order](https://community.s
 ![Generate the code](images/2019-11-06_07-22.png)
 
 ### Build for sure
-Once the code is generated, it can be build. Build it for sure. 
+Once the code is generated, it can be built. Build it for sure. 
 1. Click the project.
 1. Ctrl-B to build
 ![Test build](images/2019-11-06_07-23.png)
@@ -117,10 +117,10 @@ Once the code is generated, it can be build. Build it for sure.
 ## Clone and install Murasaki
 In this section, we clone the Murasaki repository.
 
-### copy the murasaki repository address
+### copy the Murasaki repository address
 First, open the Murasaki project and get the project repository address. Note that we recommend you get the URL of the HTTPS protocol. 
 
-1. open murasaki project in the github
+1. open Murasaki project in the GitHub
 1. Click Clone or download
 1. Copy the URL
 ```
@@ -128,33 +128,33 @@ https://github.com/suikan4github/murasaki
 ```
 ![Address to copy](images/2019-11-06_07-25.png)
 
-### Clone the murasaki repository
+### Clone the Murasaki repository
 1. Open the shell window
 1. Go to the project directory
 1. Run following command :
 ```
-git clone url-of-the-repository
+git clone URL-of-the-repository
 ```
 ![Clone the repository](images/2019-11-06_07-30.png)
 
-### Install murasaki to the project
-The installer copies the template of the code to the appropriate directory, and then, insert the hook in the existing code to allow to run theMurasaki application. 
+### Install Murasaki to the project
+The installer copies the template of the code to the appropriate directory, and then, insert the hook in the existing code to allow to run the Murasaki application. 
 1. Run the following command
 ```
 cd murasaki
 ./install
 ```
 ### Refresh the project
-The installation is done in the command line shell, to reflect the result, we have to refresh the IDE. 
+The installation is done in the command-line shell, to reflect the result, we have to refresh the IDE. 
 1. Go back to the CubeIDE
 1. Click the project
 1. Type F5 to refresh.
-1. The murasaki directory appears. 
+1. The Murasaki directory appears. 
 
 ![Refreshing project](images/2019-11-06_07-34.png)
 
 ### Add an include path
-We have to add the include directory to the project property, because the Murasaki include directory is not in the existing include path. 
+We have to add the include directory to the project property because the Murasaki include directory is not in the existing include path. 
 
 1. Open the Project Properties
 1. C/C++ General -> Paths and Symbols -> Includes -> GNU C++
@@ -167,7 +167,7 @@ We have to add the include directory to the project property, because the Murasa
 Same like include path, we have to add a source path. 
 
 1. In the Paths and Symbols.
-1. Click Source Location tab.
+1. Click the Source Location tab.
 1. Click Add Folder... button.
 1. Choose murasaki/Src.
 1. Click OK
@@ -180,7 +180,7 @@ Same like include path, we have to add a source path.
 ![Building](images/2019-11-06_07-37.png)
 
 ## Nucleo 64 Specific work
-Nculeo 64 series are using different UART and LED port compared to the Nucleo 144.
+Nucleo 64 series are using different UART and LED port compared to the Nucleo 144.
 
 ### Comparison 
 
@@ -227,9 +227,9 @@ Nucleo 64
 
 ### Run the debugger
 1. Wait a second until the Debugger becomes ready.
-1. Then, click Run button.
+1. Then, click the Run button.
 1. You must see the LD blinks
-    1. LD2 : Nucleo 144
-    1. LD2, 3 or 4 : Nucleo 64
+    1. LD2: Nucleo 144
+    1. LD2, 3 or 4: Nucleo 64
 
 ![Run](images/2019-11-06_07-45_1.png)
