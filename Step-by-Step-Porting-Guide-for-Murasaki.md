@@ -1,4 +1,5 @@
-# Let's install murasaki into your Nucleo!
+# Let's install the Murasaki library into your Nucleo!
+On this page, we explain how to install the Murasaki library to your Nucleo based project. 
 
 ![Nucleo 64](images/nucleo-64.png)
 ![Nucleo 144](images/nucleo-144.png)
@@ -11,38 +12,44 @@
 * Test the program
 
 ## Prerequisite
-
 ### Environment and tool
+The followings are the test environment of the procedure on this page. 
  * Ubuntu 16.04 LTS
  * STM32CubeIDE 1.1.0
 
-## Code generation by STM32CubeIDE
+## Code generation by STM32 CubeIDE
+We use STM32 Cube IDE to generate an application skeleton. The following are the procedure to generate. 
 
 ### Create a new project
+At first, create an project by CubeIDE. The Nucleo board name can be searched incrementally. 
 * Menu -> File -> New -> STM32 Project
-* Select a board
+* Select a target board
 
 ![Selecting the Nucleo Board](images/2019-11-06_07-12.png)
 
 ### Set project language to C++
-* Select C++ as project type.
+The Murasaki library is a C++ class collection. We have to choose C++ as a project language. 
+* Select C++ as the project type.
 * Click Finish to generate a project.
 * The configurator automatically starts
 
 ![Selecting Language](images/2019-11-06_07-13.png)
 
 ### Configure the FreeRTOS
-
+The Murasaki library utilizes the FreeRTOS. This is not an option but essential. 
 * Open the Middleware group
 * Click FreeRTOS
-* Choose CMSIS_V1 as interface.
+* Choose CMSIS_V1 as an interface.
 * Set the memory size
-    * The min Stack Size : 512
-    * The heap size : larger than 16kB
+    * The min Stack Size: 512
+    * The heap size: larger than 16kB
+
+The task stack size depends on your algorithm in the task. For the LED blinking and message output by printf, 256byte is enough. 
 
 ![Configuring FreeRTOS](images/2019-11-06_07-16.png)
 
 ### Configure the CPU cache (CORTEX-M7 only)
+CORTEX-M7 core has several mechanisms to accelerate memory. Access. This is required only for Cortex-M7. And sometimes it's different between the CORTEX-M7 based microprocessor. 
 * Open System Core.
 * Click Cortex-M7.
 * Open Cortex Interface Settings.
@@ -51,6 +58,8 @@
 ![Configuring caches](images/2019-11-06_07-17.png)
 
 ### Configure the Timebase
+The default time base of the STM32 Cube HAL is SYSTICK. But the SYSTICK timer is used by FreeRTOS. To avoid trouble, we have to change the timer for the time base. 
+
 * Open System Core.
 * Click SYS.
 * Choose TIMxx as Timebase Source.
@@ -60,6 +69,8 @@
 ![Configuring Timebase](images/2019-11-06_07-18.png)
 
 ### Configure the UART DMA
+The UART class of the Murasaki library uses DMA. Thus, Configuring the DMA is essential. The usage of DMA is up to the class. See the API documentation of the Murasaki. 
+
 * Click UART3 ( UART2 for Nucleo 64)
 * Select DMA Settings
 * Add DMA and configure it as TX
@@ -68,13 +79,15 @@
 ![UART DMA](images/2019-11-06_07-20.png)
 
 ### Configure the UART interrupt
+The UART class of the Murasaki library uses interrupt. Thus, enabling the interrupt is essential.
+
 * Select NVIC Settings
 * Check UARTx Global interrupt
 
 ![image/2019-11-06_07-20_1.png](UART interrupt)
 
 ### Configure the Clock ( F722 only )
-* Nucleo F722 has bug on the clock configuration
+* Nucleo F722 has a bug on the clock configuration
 * Select Clock configuration
 * Change Input Frequency to 8Mhz
 * Change HCLK to 216MHz 
