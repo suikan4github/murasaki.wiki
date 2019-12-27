@@ -5,11 +5,11 @@ On this page, we explain how to install the Murasaki library to your Nucleo base
 ![Nucleo 144](images/nucleo-144.png)
 
 ## Contents
-1. Prerequisite
-1. Code Generation by STM32CubeIDE
-1. Clone and install Murasaki
-1. Nucleo 64 Specific work
-1. Test the program
+1. [Prerequisite](prerequesite)
+1. [Code Generation by STM32CubeIDE](code-generation-by-stm32cubeide)
+1. [Clone and install Murasaki](clone-and-install-murasaki)
+1. [Nucleo 64 Specific work](nucleo-64-specific-work)
+1. [Test the program](test-the-program)
 
 ## Prerequisite
 ### Environment and tool
@@ -41,7 +41,7 @@ The Murasaki library utilizes the FreeRTOS. This is not an option but essential.
 1. Click FreeRTOS
 1. Choose CMSIS_V1 as an interface.
 1. Set the memory size
-    1. The min Stack Size: 512
+    1. The min Stack Size: 256
     1. The heap size: larger than 16kB
 
 The task stack size depends on your algorithm in the task. For the LED blinking and message output by printf, 256byte is enough. 
@@ -49,7 +49,7 @@ The task stack size depends on your algorithm in the task. For the LED blinking 
 ![Configuring FreeRTOS](images/2019-11-06_07-16.png)
 
 ### Configure the CPU cache (CORTEX-M7 only)
-CORTEX-M7 core has several mechanisms to accelerate memory. Access. This is required only for Cortex-M7. And sometimes it's different between the CORTEX-M7 based microprocessor. 
+CORTEX-M7 core has several mechanisms to accelerate memory access. This is required only for Cortex-M7. And sometimes it's different between the CORTEX-M7 based microprocessor. 
 1. Open System Core.
 1. Click Cortex-M7.
 1. Open Cortex Interface Settings.
@@ -84,7 +84,7 @@ The UART class of the Murasaki library uses interrupt. Thus, enabling the interr
 1. Select NVIC Settings
 1. Check UARTx Global interrupt
 
-![image/2019-11-06_07-20_1.png](UART interrupt)
+![UART interrupt](images/2019-11-06_07-20_1.png)
 
 ### Configure the Clock ( F722 only )
 The Firmware for Nucleo F722 has [a bug on the clock configuration](https://community.st.com/s/question/0D70X000007Pg5q/bug-report-cubemx-generated-stm32f722-code-gives-broken-character-on-uart-tx). We have to fix it before generating code. 
@@ -161,7 +161,7 @@ We have to add the include directory to the project property because the Murasak
 1. Click Add button
 1. Add "murasaki/Inc"
 
-![Include path](image/2019-11-06_07-35.png)
+![Include path](images/2019-11-06_07-35.png)
 
 ### Add a source path
 Same like include path, we have to add a source path. 
@@ -187,6 +187,7 @@ Nucleo 64 series are using different UART and LED port compared to the Nucleo 14
 Nucleo 144
 1. UART3 for USB serial.
 1. LD2 for status. 
+
 Nucleo 64
 1. UART2/3 for USB serial
 1. LD2/3/4 for status.
