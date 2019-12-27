@@ -109,13 +109,17 @@ The CubeIDE v1.1.0 has [bug on the DMA initialization order](https://community.s
 ![Generate the code](images/2019-11-06_07-22.png)
 
 ### Build for sure
+Once the code is generated, it can be build. Build it for sure. 
 1. Click the project.
 1. Ctrl-B to build
 ![Test build](images/2019-11-06_07-23.png)
 
 ## Clone and install Murasaki
+In this section, we clone the Murasaki repository.
 
 ### copy the murasaki repository address
+First, open the Murasaki project and get the project repository address. Note that we recommend you get the URL of the HTTPS protocol. 
+
 1. open murasaki project in the github
 1. Click Clone or download
 1. Copy the URL
@@ -134,12 +138,14 @@ git clone url-of-the-repository
 ![Clone the repository](images/2019-11-06_07-30.png)
 
 ### Install murasaki to the project
+The installer copies the template of the code to the appropriate directory, and then, insert the hook in the existing code to allow to run theMurasaki application. 
 1. Run the following command
 ```
 cd murasaki
 ./install
 ```
 ### Refresh the project
+The installation is done in the command line shell, to reflect the result, we have to refresh the IDE. 
 1. Go back to the CubeIDE
 1. Click the project
 1. Type F5 to refresh.
@@ -148,14 +154,18 @@ cd murasaki
 ![Refreshing project](images/2019-11-06_07-34.png)
 
 ### Add an include path
+We have to add the include directory to the project property, because the Murasaki include directory is not in the existing include path. 
+
 1. Open the Project Properties
 1. C/C++ General -> Paths and Symbols -> Includes -> GNU C++
 1. Click Add button
-1. Add murasaki/Inc
+1. Add "murasaki/Inc"
 
 ![Include path](image/2019-11-06_07-35.png)
 
 ### Add a source path
+Same like include path, we have to add a source path. 
+
 1. In the Paths and Symbols.
 1. Click Source Location tab.
 1. Click Add Folder... button.
@@ -170,6 +180,7 @@ cd murasaki
 ![Building](images/2019-11-06_07-37.png)
 
 ## Nucleo 64 Specific work
+Nculeo 64 series are using different UART and LED port compared to the Nucleo 144.
 
 ### Comparison 
 
@@ -177,12 +188,14 @@ Nucleo 144
 1. UART3 for USB serial.
 1. LD2 for status. 
 Nucleo 64
-1. UART2 for USB serial
+1. UART2/3 for USB serial
 1. LD2/3/4 for status.
 
 ### Fix the UART ( Nucleo 64 only)
-1. Open Src/murasaki_platform.cpp.
-1. Substitute all UART3 with UART2.
+1. Check the appropriate UART number by Nucleo Document. 
+1. Confirm the device handle name ( huart# ) in main.c.
+1.  Open Src/murasaki_platform.cpp.
+1. Substitute all UART3 with the console UART.
 
 ![Fixing UART](images/2019-11-06_08-04.png)
 
@@ -217,6 +230,6 @@ Nucleo 64
 1. Then, click Run button.
 1. You must see the LD blinks
     1. LD2 : Nucleo 144
-    1. LD3 : Nucleo 64
+    1. LD2, 3 or 4 : Nucleo 64
 
 ![Run](images/2019-11-06_07-45_1.png)
