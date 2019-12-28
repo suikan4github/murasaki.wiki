@@ -1,4 +1,3 @@
 - Top Category
   - [[home]]
-  - [[Related Resouces]]
   - [[Links]]
