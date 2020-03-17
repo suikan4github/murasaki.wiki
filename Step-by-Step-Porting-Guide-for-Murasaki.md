@@ -14,8 +14,8 @@ On this page, we explain how to install the Murasaki library to your Nucleo base
 ## Prerequisite
 ### Environment and tool
 The followings are the test environment of the procedure on this page. 
- 1. Ubuntu 16.04 LTS
- 1. STM32CubeIDE 1.1.0
+ 1. Ubuntu 16.04 LTS / 18.04 LTS ( Windows 10 WSL is OK )
+ 1. STM32CubeIDE 1.3.0
 
 ## Code generation by STM32 CubeIDE
 We use STM32 Cube IDE to generate an application skeleton. The following are the procedure to generate. 
@@ -135,6 +135,10 @@ https://github.com/suikan4github/murasaki
 ```
 git clone URL-of-the-repository
 ```
+If you are using  Windows 10 command line, run following command (Assuming WSL is installed) :
+```
+wsl git clone URL-of-the-repository
+```
 ![Clone the repository](images/2019-11-06_07-30.png)
 
 ### Install Murasaki to the project
@@ -143,6 +147,11 @@ The installer copies the template of the code to the appropriate directory, and 
 ```
 cd murasaki
 ./install
+```
+If you are using  Windows 10 command line, run following command (Assuming WSL is installed) :
+```
+cd murasaki
+wsl ./install
 ```
 ### Refresh the project
 The installation is done in the command-line shell, to reflect the result, we have to refresh the IDE. 
