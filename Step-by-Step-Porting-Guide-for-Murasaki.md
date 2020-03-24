@@ -87,22 +87,12 @@ The UART class of the Murasaki library uses interrupt. Thus, enabling the interr
 ![UART interrupt](images/2019-11-06_07-20_1.png)
 
 ### Configure the Clock ( F722 only )
-The Firmware for Nucleo F722 has [a bug on the clock configuration](https://community.st.com/s/question/0D70X000007Pg5q/bug-report-cubemx-generated-stm32f722-code-gives-broken-character-on-uart-tx). We have to fix it before generating code. 
+The Firmware for Nucleo F722 has [a bug on the clock configuration](https://github.com/suikan4github/stm32-defects#d001-nucleo-f722ze-wrong-clock-configuration). We have to fix it before generating code. 
 1. Select Clock configuration
 1. Change Input Frequency to 8Mhz
 1. Change HCLK to 216MHz 
 
 ![Configure the F722 clock](images/2019-11-06_07-21.png)
-
-### Workaround for DMA initialization bug (CubeIDE v1.1.0~)
-The CubeIDE v1.1.0 has [bug on the DMA initialization order](https://community.st.com/s/question/0D50X0000Bmob3uSQA/dma-not-working-in-cubemx-generated-code-order-of-initialization). We have to apply a workaround to use the DMA in the Murasaki library. 
-
-1. Select the "Project manager" tab. 
-1. Select "Advanced Settings"
-1. Select "MX_DMA_Init."
-1. Then, click the button at the right-bottom of scree to raise the order of MX_DMA_Init higher. Make it right after the SystemClock_Config.
-
-![Fix the DMA initialization bug](images/2019-12-27_18-31.png) 
 
 ### Generate the code
 1. Click the gear icon to generate.
