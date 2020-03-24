@@ -125,7 +125,7 @@ https://github.com/suikan4github/murasaki
 ```
 git clone URL-of-the-repository
 ```
-If you are using  Windows 10 command line, run following command (Assuming WSL is installed) :
+If you are using  Windows 10 command line, run following command (Assuming the Ubuntu 16.04 or 18.04 is installed on the WSL) :
 ```
 wsl git clone URL-of-the-repository
 ```
@@ -138,7 +138,7 @@ The installer copies the template of the code to the appropriate directory, and 
 cd murasaki
 ./install
 ```
-If you are using  Windows 10 command line, run following command (Assuming WSL is installed) :
+If you are using  Windows 10 command line, run following command (Assuming the Ubuntu 16.04 or 18.04 is installed on the WSL) :
 ```
 cd murasaki
 wsl ./install
