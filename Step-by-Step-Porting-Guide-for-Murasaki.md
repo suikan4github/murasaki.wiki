@@ -1,4 +1,4 @@
-# Let's install the Murasaki library into your Nucleo!
+arc# Let's install the Murasaki library into your Nucleo!
 On this page, we explain how to install the Murasaki library to your Nucleo based project. 
 
 ![Nucleo 64](images/nucleo-64.png)
@@ -21,7 +21,7 @@ The followings are the test environment of the procedure on this page.
 We use STM32 Cube IDE to generate an application skeleton. The following are the procedure to generate. 
 
 ### Create a new project
-At first, create a project by CubeIDE. The Nucleo board name can be searched incrementally. 
+At first, create a project by CubeIDE. You can search the Nucleo board name incrementally. 
 1. Menu -> File -> New -> STM32 Project
 1. Select a target board
 
@@ -36,7 +36,7 @@ The Murasaki library is a C++ class collection. We have to choose C++ as a proje
 ![Selecting Language](images/2019-11-06_07-13.png)
 
 ### Configure the FreeRTOS
-The Murasaki library utilizes the FreeRTOS. This is not an option but essential. 
+The Murasaki library utilizes the FreeRTOS. Using RTOS is not an option but essential. 
 1. Open the Middleware group
 1. Click FreeRTOS
 1. Choose CMSIS_V1 as an interface.
@@ -49,7 +49,7 @@ The task stack size depends on your algorithm in the task. For the LED blinking 
 ![Configuring FreeRTOS](images/2019-11-06_07-16.png)
 
 ### Configure the CPU cache (CORTEX-M7 only)
-CORTEX-M7 core has several mechanisms to accelerate memory access. This is required only for Cortex-M7. And sometimes it's different between the CORTEX-M7 based microprocessor. 
+CORTEX-M7 core has several mechanisms to accelerate memory access. This configuration is required only for Cortex-M7. And sometimes it's different between the CORTEX-M7 based microprocessor. 
 1. Open System Core.
 1. Click Cortex-M7.
 1. Open Cortex Interface Settings.
@@ -64,7 +64,7 @@ The default time base of the STM32 Cube HAL is SYSTICK. But the SYSTICK timer is
 1. Click SYS.
 1. Choose TIMxx as Timebase Source.
     1. You may want to use the largest xx (ex: TIM14).
-    1. SYSTICK is occupied by FreeRTOS. This time base for HAL should not be SYSTICK.
+    1. FreeRTOS occupy SYSTICK. This time base for HAL should not be SYSTICK.
 
 ![Configuring Timebase](images/2019-11-06_07-18.png)
 
@@ -73,8 +73,8 @@ The UART class of the Murasaki library uses DMA. Thus, Configuring the DMA is es
 
 1. Click UART3 ( UART2 for Nucleo 64)
 1. Select DMA Settings
-1. Add DMA and configure it as TX
-1. Add DMA and configure it as RX
+1. Add DMA and set it as TX
+1. Add DMA and set it as RX
 
 ![UART DMA](images/2019-11-06_07-20.png)
 
@@ -99,7 +99,7 @@ The CubeIDE v1.1.0 has [bug on the DMA initialization order](https://community.s
 
 1. Select the "Project manager" tab. 
 1. Select "Advanced Settings"
-1. Select "MX_DMA_Init".
+1. Select "MX_DMA_Init."
 1. Then, click the button at the right-bottom of scree to raise the order of MX_DMA_Init higher. Make it right after the SystemClock_Config.
 
 ![Fix the DMA initialization bug](images/2019-12-27_18-31.png) 
@@ -109,7 +109,7 @@ The CubeIDE v1.1.0 has [bug on the DMA initialization order](https://community.s
 ![Generate the code](images/2019-11-06_07-22.png)
 
 ### Build for sure
-Once the code is generated, it can be built. Build it for sure. 
+Once the code is generated, you can build it. Build it for sure. 
 1. Click the project.
 1. Ctrl-B to build
 ![Test build](images/2019-11-06_07-23.png)
@@ -163,7 +163,7 @@ The installation is done in the command-line shell, to reflect the result, we ha
 ![Refreshing project](images/2019-11-06_07-34.png)
 
 ### Add an include path
-We have to add the include directory to the project property because the Murasaki include directory is not in the existing include path. 
+We have to add the include directory to the project property because the Murasaki include directory is not in the existing include path, by default. 
 
 1. Open the Project Properties
 1. C/C++ General -> Paths and Symbols -> Includes -> GNU C++
@@ -173,7 +173,7 @@ We have to add the include directory to the project property because the Murasak
 ![Include path](images/2019-11-06_07-35.png)
 
 ### Add a source path
-Same like include path, we have to add a source path. 
+Same as the include path, we have to add a source path. 
 
 1. In the Paths and Symbols.
 1. Click the Source Location tab.
