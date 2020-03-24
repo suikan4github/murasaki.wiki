@@ -69,7 +69,7 @@ The default time base of the STM32 Cube HAL is SYSTICK. But the SYSTICK timer is
 ![Configuring Timebase](images/2019-11-06_07-18.png)
 
 ### Configure the UART DMA
-The UART class of the Murasaki library uses DMA. Thus, Configuring the DMA is essential. The usage of DMA is up to the class. See the API documentation of the Murasaki. 
+The UART class of the Murasaki library uses DMA. Thus, Configuring the DMA is essential. The different class has their own DMA usage. See the API documentation of the Murasaki. 
 
 1. Click UART3 ( UART2 for Nucleo 64)
 1. Select DMA Settings
