@@ -1,4 +1,4 @@
-arc# Let's install the Murasaki library into your Nucleo!
+# Let's install the Murasaki library into your Nucleo!
 On this page, we explain how to install the Murasaki library to your Nucleo based project. 
 
 ![Nucleo 64](images/nucleo-64.png)
